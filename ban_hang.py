@@ -15,14 +15,11 @@ def money(amount):
 
 def sell(menu, sales, code_text, qty_text):
     """Ghi một lần bán; trả về (tên món, tổng số ly của món trong ca)."""
-    # Chuẩn hóa mã để chấp nhận chữ thường và khoảng trắng hai đầu.
     code = str(code_text).strip().upper()
 
-    # Kiểm tra mã món trước khi kiểm tra số lượng.
     if code not in menu:
         raise ValueError(f"Không có món {code}")
 
-    # Chỉ chấp nhận chuỗi biểu diễn số nguyên trong khoảng 1..20.
     try:
         quantity = int(str(qty_text).strip())
     except (TypeError, ValueError):
@@ -31,7 +28,6 @@ def sell(menu, sales, code_text, qty_text):
     if not 1 <= quantity <= 20:
         raise ValueError("Số ly phải từ 1 đến 20")
 
-    # Cập nhật trực tiếp theo khóa, không duyệt danh sách giao dịch.
     sales[code] = sales.get(code, 0) + quantity
     return menu[code][0], sales[code]
 
@@ -41,7 +37,6 @@ def shift_report(menu, sales):
     lines = []
     total_revenue = 0
 
-    # Duyệt thực đơn để giữ thứ tự hiển thị nhất quán.
     for code, (name, price) in menu.items():
         quantity = sales.get(code, 0)
         if quantity > 0:
@@ -60,7 +55,6 @@ def best_sellers(menu, sales):
 
     highest_quantity = max(sales.values())
 
-    # Duyệt theo thực đơn để các món đồng hạng đúng thứ tự.
     names = [
         name
         for code, (name, _price) in menu.items()
